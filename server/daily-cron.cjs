@@ -37,7 +37,27 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY)
 // already maps to the same ET calendar day, but a manual trigger after ~8pm ET would
 // roll into the next UTC day and spawn a phantom future-dated row (e.g. a duplicate
 // Jun 5 created on the evening of Jun 4). en-CA → 'YYYY-MM-DD'; timeZone pins it to ET.
-const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+//
+// SESSION date, not wall-clock date (2026-11-25 fix). GitHub's scheduler delayed the
+// 11/23 and 11/24 runs 6-10h, past midnight ET: the wall-clock date rolled to the NEXT
+// day, the market-open guard saw spyDate (yesterday) != TODAY, and every run skipped
+// the snapshot while exiting green. No new session opens before 09:30 ET, so before
+// then the session being recorded is the previous calendar day. The weekend guard in
+// main() reads TODAY's weekday, so a Monday 2am run maps to Sunday and still skips.
+function marketSessionDate(now = new Date()) {
+  const parts = {}
+  for (const p of new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(now)) parts[p.type] = p.value
+  const ymd = `${parts.year}-${parts.month}-${parts.day}`
+  const minutes = Number(parts.hour) * 60 + Number(parts.minute)
+  if (minutes >= 9 * 60 + 30) return ymd
+  const d = new Date(`${ymd}T12:00:00Z`)
+  d.setUTCDate(d.getUTCDate() - 1)
+  return d.toISOString().slice(0, 10)
+}
+const TODAY = marketSessionDate()
 
 // ============================================================================
 // PLAY 1: NARRATIVE PIPELINE
@@ -1272,6 +1292,28 @@ async function fetchCurrentPrices(tickers) {
 // P&L CALCULATION
 // ============================================================================
 
+// Gap-aware move (2026-11-25 fix). Finnhub change_pct is c vs pc -- ONE session. When
+// the prior stored snapshot is older than the previous session (a skipped night),
+// change_pct silently drops the skipped sessions from the thematic chain while SPY
+// (price vs inception) keeps them, biasing alpha. Measuring from the stored prior
+// price spans the whole gap; on a normal night stored price == pc, so nothing changes.
+// Falls back to change_pct when there is no stored prior price, or when the two differ
+// by >25pp (split / bad print), so one bad price can't crater the book.
+function gapAwareChangePct(ticker, priceData, prevPrice, log = true) {
+  const oneDay = priceData?.change_pct ?? 0
+  const px = priceData?.price
+  if (!(px > 0) || !(prevPrice > 0)) return oneDay
+  const gap = Math.round(((px - prevPrice) / prevPrice) * 10000) / 100
+  if (Math.abs(gap - oneDay) > 25) {
+    console.warn(`  ${ticker}: stored-price move ${gap}% vs 1-day ${oneDay}% differ >25pp -- using 1-day (split/bad print?)`)
+    return oneDay
+  }
+  if (log && Math.abs(gap - oneDay) >= 0.05) {
+    console.log(`  ${ticker}: gap-aware move ${gap}% (1-day ${oneDay}%) -- prior snapshot spans >1 session`)
+  }
+  return gap
+}
+
 async function calculatePnL(portfolio, prices, spyPrice) {
   console.log('\n========================================')
   console.log('CALCULATING P&L')
@@ -1326,6 +1368,12 @@ async function calculatePnL(portfolio, prices, spyPrice) {
     }
   }
 
+  // Gap-aware per-ticker move, computed once (see gapAwareChangePct).
+  const moveByTicker = {}
+  for (const tk of new Set([...Object.keys(portfolio), ...Object.keys(prevHoldingsByTicker)])) {
+    moveByTicker[tk] = gapAwareChangePct(tk, prices[tk], prevHoldingsByTicker[tk]?.price)
+  }
+
   // ============================================================
   // REMOVED-TICKER GUARD + UNION MODEL (fixes the -16% spike on 5/11)
   //
@@ -1375,7 +1423,7 @@ async function calculatePnL(portfolio, prices, spyPrice) {
 
       if (inToday) {
         // HELD both days: apply today's market move.
-        const dailyChangePct = prices[ticker]?.change_pct ?? 0
+        const dailyChangePct = moveByTicker[ticker] ?? 0
         heldPortfolioValue += prevMarketValue * (1 + dailyChangePct / 100)
       } else {
         // REMOVED: sold at yesterday's close → carried flat, never dropped.
@@ -1463,7 +1511,7 @@ async function calculatePnL(portfolio, prices, spyPrice) {
         target_weight_pct: pos.weight_pct,
         price: priceData?.price ?? null,
         market_value: Math.round(((pos.weight_pct / 100) * portfolioValue) * 100) / 100,
-        daily_change_pct: isNewTicker ? 0 : (priceData?.change_pct ?? 0),
+        daily_change_pct: isNewTicker ? 0 : (moveByTicker[ticker] ?? 0),
         signal_sources: pos.adjustments,
         category: pos.theme,
         is_new_ticker: isNewTicker,
@@ -1476,7 +1524,7 @@ async function calculatePnL(portfolio, prices, spyPrice) {
     for (const [ticker, pos] of Object.entries(portfolio)) {
       const prevHolding = prevHoldingsByTicker[ticker]
       const priceData = prices[ticker]
-      const dailyChangePct = priceData?.change_pct ?? 0
+      const dailyChangePct = moveByTicker[ticker] ?? 0
       const prevMv = prevHolding?.market_value ??
         (((prevHolding?.weight_pct ?? pos.weight_pct) / 100) * prevPortfolioValue)
       const mv = prevMv * (1 + dailyChangePct / 100)
@@ -1685,10 +1733,11 @@ async function calculateMomentumPnL(portfolio, prices, technicals, today) {
   // Yesterday's Thematic weights -> reconstruct yesterday's CAPPED momentum book.
   const { data: prevHoldings } = await supabase
     .from('portfolio_holdings')
-    .select('ticker, weight_pct')
+    .select('ticker, weight_pct, price')
     .eq('snapshot_date', prev.snapshot_date)
   const prevW = {}
-  for (const h of (prevHoldings || [])) prevW[h.ticker] = h.weight_pct
+  const prevPx = {}
+  for (const h of (prevHoldings || [])) { prevW[h.ticker] = h.weight_pct; prevPx[h.ticker] = h.price }
 
   const book = buildBook(prevMembers, prevW)
 
@@ -1696,7 +1745,7 @@ async function calculateMomentumPnL(portfolio, prices, technicals, today) {
   // move (a name crossing out tonight was still held through today, sold at tonight's
   // close); membership changes only affect TONIGHT's rebalance. Cash sits in SGOV.
   let dailyRet = 0
-  for (const tk of prevMembers) dailyRet += (book.weights[tk] ?? 0) / 100 * (prices[tk]?.change_pct ?? 0)
+  for (const tk of prevMembers) dailyRet += (book.weights[tk] ?? 0) / 100 * gapAwareChangePct(tk, prices[tk], prevPx[tk], false)
   dailyRet += book.cash / 100 * (prices['SGOV']?.change_pct ?? 0)
   dailyRet = r2(dailyRet)
 
@@ -1894,7 +1943,9 @@ async function main() {
   // trading day's move and compound the cumulative wrongly (the Jun 6 Saturday
   // phantom: SPY/RSI identical to Friday, cumulative double-counted). Skip cleanly
   // on Sat/Sun (ET). Holidays are a rarer edge — handle with a calendar later if needed.
-  const etDow = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short' })
+  // Weekday of the SESSION date (TODAY), not of the clock: a delayed Friday run that
+  // lands at 2am Saturday ET is still recording Friday (2026-11-25 fix).
+  const etDow = new Date(`${TODAY}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short' })
   if (etDow === 'Sat' || etDow === 'Sun') {
     console.log(`\nNon-trading day (${etDow} ET, ${TODAY}) — skipping daily run. No snapshot written.`)
     return
@@ -2013,4 +2064,6 @@ module.exports = {
   fetchClevelandNowcast,
   fetchKalshiCPI,
   updateTradingCandles,
+  marketSessionDate,
+  gapAwareChangePct,
 }
