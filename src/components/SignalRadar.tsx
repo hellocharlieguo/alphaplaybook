@@ -12,10 +12,10 @@ const glass: CSSProperties = {
 }
 
 const THEME_META: { name: string; tag: string; blurb: string; binding?: boolean }[] = [
-  { name: 'AI Buildout',     tag: 'AI is inevitable', blurb: 'Jensen Huang resigned from Nvidia. Visser says analysts cut price targets, not earnings forecasts, and blames the AI selloff on a wave of new share sales, not a bubble. Camillo keeps buying Bloom Energy for data-center power.' },
-  { name: 'AI Applied',      tag: 'AI versus AI', blurb: 'Visser: hackers now break in within days, so defense becomes \u201cAI fighting with AI.\u201d Camillo: companies with distribution, led by Amazon, win once intelligence is nearly free.' },
-  { name: 'Tokenized Rails', tag: 'Same trade as AI', blurb: 'Visser calls tokenization the most important theme and AI and crypto \u201cexactly the same trade.\u201d Camillo calls Robinhood the best-run financial institution in the world.' },
-  { name: 'Monetary',        tag: 'Bottom forming', blurb: 'Bitcoin fell to about $69,000 alongside gold as rate fears rose. Visser sees inflation pressures fading and a bottom signal in stocks; Camillo sees a $100 trillion wealth transfer to younger investors as Bitcoin\u2019s tailwind.' },
+  { name: 'AI Buildout',     tag: 'Demand still exceeds supply', blurb: 'Visser: every company at the Tomorrow X summit said demand for computing power exceeds supply, even as Nvidia fell from about $240 to $145. Camillo prefers Amazon and Bloom Energy to buying the Anthropic IPO.' },
+  { name: 'AI Applied',      tag: 'Agent swarms', blurb: 'Visser: outages at banks, airlines and the FAA show every piece of software is exposed, and only AI defenders can stop AI attackers. He now calls applications such as Eli Lilly a safer place than compute.' },
+  { name: 'Tokenized Rails', tag: 'Inevitable', blurb: 'Visser: tokenization is inevitable and next year will be massive, as people start to doubt the security of their accounts. Camillo keeps Robinhood as his second-largest position.' },
+  { name: 'Monetary',        tag: 'Waiting for the turn', blurb: 'Bitcoin near $60,000. Visser ties it to inflation-adjusted two-year rates and waits for its price trend to turn up; inflation expectations hit the lowest since 2024 while the Fed still talks about hikes.' },
 ]
 
 interface Holding { ticker?: string; category?: string }

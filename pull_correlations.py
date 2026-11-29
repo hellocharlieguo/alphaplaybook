@@ -18,7 +18,7 @@ Run:  cd ~/Desktop/alphaplaybook && python3 pull_correlations.py
 import json, math, ssl, time, urllib.request
 
 BASE_SYMS = ["AIPO","SOXX","GLW","ASML","COPX","AMZN","LLY","HOOD","ETHA","GLDM","IBIT","SLV","GSOL",
-             "MU","WDC","SNDK","COHR","LITE","AAOI"]   # book + standing screen
+             "MU","WDC","SNDK","COHR","LITE","AAOI","BBH"]   # book + standing screen (BBH: off row, 11/28)
 
 def theme_map_syms(path="theme_map.json"):
     """Derived vehicles (workflow 5.11): candidate / watch entries, no private names."""
@@ -27,7 +27,7 @@ def theme_map_syms(path="theme_map.json"):
     except Exception as e:
         print(f"  theme_map.json not read ({e}) - base universe only"); return []
     return sorted({s for t in tm.values() for s, st in t.get("vehicles", {}).items()
-                   if (st in ("candidate", "watch") or str(st).startswith("in_etf"))
+                   if (st in ("held", "candidate", "watch") or str(st).startswith("in_etf"))   # 11/28: held names too (XBI/CIBR were missing)
                    and not s.startswith("PRIV:")})   # 10/05: in_etf look-through names join (5.11 step 3)
 
 SYMS = list(dict.fromkeys(BASE_SYMS + theme_map_syms()))
