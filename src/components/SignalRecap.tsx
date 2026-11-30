@@ -54,7 +54,7 @@ export default function SignalRecap({ snapshot, theme: t, activeVoices }: Signal
     return `${names[parseInt(mo, 10) - 1]} ${y}`
   }
   const visibleVoices = VOICES.filter(v => activeVoices.has(v.name))
-  // Layout: lead voice (Visser) fills the left column; the rest stack in the right column.
+  // Layout: lead voice (Visser) fills the left column; supporting voices (Camillo, Hougan, …) stack in the right column.
   const leadVoice = visibleVoices.find(v => v.name === 'Visser') ?? visibleVoices[0] ?? null
   const rightVoices = visibleVoices.filter(v => v !== leadVoice)
 
@@ -73,6 +73,16 @@ export default function SignalRecap({ snapshot, theme: t, activeVoices }: Signal
           color: voice.active ? '#7dba6a' : t.textTertiary }}>
           {voice.active ? '● Live signal' : '○ Reference'} · {voice.asOf}
         </span>
+        {voice.sourceUrl && (
+          <a
+            href={voice.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: 'inline-block', marginTop: 8, marginLeft: 8, fontSize: 10, fontWeight: 600, color: ACCENT, textDecoration: 'none' }}
+          >
+            {voice.sourceLabel ?? voice.sourceUrl} ↗
+          </a>
+        )}
       </div>
 
       {/* Theme sections — editorial style */}
@@ -102,7 +112,7 @@ export default function SignalRecap({ snapshot, theme: t, activeVoices }: Signal
       {/* Themes radar — moved to top, replaces the pillar row */}
       <SignalRadar theme={t} portfolio={snapshot?.portfolio} />
 
-      {/* Voice Sections — Visser leads the left column; Camillo sits on the right */}
+      {/* Voice Sections — Visser leads the left column; supporting voices stack on the right */}
       {visibleVoices.length > 0 && (
         <div className={rightVoices.length > 0 ? 'ap-voices-grid' : ''} style={{ marginBottom: 24 }}>
           {leadVoice && renderVoiceCard(leadVoice)}

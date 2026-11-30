@@ -130,6 +130,7 @@ Everything else is derived. Trend weights, trend timing, S5 and name weights are
 |---|---|---|---|---|
 | **Visser** | Fri (Pomp) + Sun (weekly); also any other full-length guest appearance that week | ✅ | hint only — derived like any other | **proposes** |
 | **Camillo** | irregular, via Grok; also any other full-length guest appearance that week (supporting voice) | ✅ | hint only — derived like any other | **proposes** |
+| **Hougan** | Bitwise weekly CIO memo (supporting written voice, added 2026-11-30) | ✅ | hint only — derived like any other | **proposes** |
 | **Data check (§5.4b)** | every cycle | — | — | **decides** |
 
 **Voices give ideas; the data decides (C, 10/13).** A proposal from any voice

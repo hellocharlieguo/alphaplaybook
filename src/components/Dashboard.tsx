@@ -5,6 +5,7 @@ import Portfolio from './Portfolio'
 import PnLTracker from './PnLTracker'
 import TradingTab from './TradingTab'
 import SystemTab from './SystemTab'
+import { VOICES } from '../data/voiceCards'
 import basaltBg from '../assets/Basalt.jpg'
 
 type Tab = 'signals' | 'portfolio' | 'pnl' | 'trading' | 'system'
@@ -83,8 +84,9 @@ export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<Tab>('signals')
   const [latestSnapshot, setLatestSnapshot] = useState<DailySnapshot | null>(null)
   const [loading, setLoading] = useState(true)
-  // Both voice cards always render; the contributor toggle UI was removed (the cards name their own author).
-  const activeVoices = new Set(['Visser', 'Camillo'])   // ZaStocks retired 2026-11-02 (C)
+  // Active voice cards always render; the contributor toggle UI was removed (the cards name their own author).
+  // Derived from voiceCards.ts so a third (or later) supporting voice is not dropped by a hardcoded two-name list.
+  const activeVoices = new Set(VOICES.filter((v) => v.active).map((v) => v.name))
 
   // Portfolio value lives here so it can render in the top stat row on the Portfolio tab.
   const [portfolioValue, setPortfolioValue] = useState<number>(() => {

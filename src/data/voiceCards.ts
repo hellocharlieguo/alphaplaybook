@@ -10,6 +10,9 @@
 // New transcripts (alphaplaybook-transcripts): Visser 11/28 (Pomp), 11/29 (solo); Camillo Grok 11/23-11/29.
 // Camillo position sizes come from community trackers, not from him - the card says so. Cards stay pure summaries.
 //
+// 2026-11-30: Hougan added as a supporting written voice from the Bitwise weekly CIO memo
+// (C). Card is a pure summary of the Nov 17, 2026 memo, signed by Matt Hougan, CIO.
+//
 // 2026-11-28 weekly cycle — FREEZE RECOMMENDED (cybersecurity forward -> working), pending C.
 // New transcripts (alphaplaybook-transcripts): Visser 11/21 (Pomp), 11/22 (solo); Camillo Grok 11/16-11/22.
 // No Visser after 11/22 (Thanksgiving) and no Camillo capture for 11/23-11/29. Cards stay pure summaries.
@@ -37,6 +40,8 @@ export interface VoiceSection {
   subtitle: string
   asOf: string          // freshness stamp — when this voice last produced signal
   active: boolean        // true = feeds radar/engine; false = frozen reference card
+  sourceUrl?: string     // optional link to the source (e.g. a public memo)
+  sourceLabel?: string   // link text; falls back to sourceUrl
   themes: {
     name: string
     editorial: string
@@ -104,6 +109,29 @@ export const VOICES: VoiceSection[] = [
         name: 'Still concentrated in Amazon',
         editorial: `He does not publish his portfolio. Community trackers built from his posts and interviews estimate that Amazon, which he has called his top position, is about 70% or more of it, with Robinhood around 8% and Bloom Energy around 4% (bought on selloffs as a way to put power directly at data centers), and smaller stakes in TransAlta, SK Telecom, AMD and Micron. These are estimates, not his own figures. He has described Nvidia as a leveraged bet on the AI trade as a whole: "If the AI trade wins, Nvidia wins."`,
         tickers: ['AMZN', 'HOOD', 'BE'],
+        curated: true,
+      },
+    ],
+  },
+  {
+    name: 'Hougan',
+    headline: 'THE SHOCK HAS PLAYED OUT',
+    subtitle: 'Matt Hougan — Bitwise CIO; a supporting written voice from the weekly CIO memo',
+    asOf: 'November 17, 2026',
+    active: true,
+    sourceUrl: 'https://experts.bitwiseinvestments.com/cio-memos/market-update-whats-behind-the-swoon',
+    sourceLabel: 'Market Update: What’s Behind the Swoon',
+    themes: [
+      {
+        name: 'Last week was a massive rate shock',
+        editorial: `Last week was a painful one for crypto, he writes: Bitcoin fell 12%, Ethereum fell 14%, and many smaller crypto assets fell even more. Sentiment was worse: CoinMarketCap's Fear and Greed Index tumbled to 12 over the weekend, lower than its level in June, when bitcoin bottomed near $57,000. He pins the drop on a massive interest-rate shock. On November 10, the October CPI rose 0.4%, hotter than expected for a second straight month, and just before the print Fed governor Christopher Waller said that if inflation came in hot, a 50-basis-point hike "should be considered." Markets went from pricing a 66% chance of a 25-basis-point December hike to 100%, and raised expected hikes through next year from 0.37% to 0.67%. As Jordi Visser reported, the two-year Treasury yield jumped 35 basis points, its biggest move in nearly five years. Because one of the biggest drivers of bitcoin's long-term value is fiat debasement, he says the prospect of a tighter money supply was enough to cause "some hiccups." Then, over the weekend, $2 billion in leveraged positions were liquidated, sending prices lower still.`,
+        tickers: ['BTC', 'ETH'],
+        curated: true,
+      },
+      {
+        name: 'Why this leaves him cautiously optimistic',
+        editorial: `People want to know if crypto is falling because of the election, the Nvidia scandal, the pending Anthropic IPO, or bitcoin miner selling. He says those and other factors played a small role, but "the data shows that the vast majority of the move came after the November 10 CPI print and the resulting liquidity shock." That is good news, in a way: when you know why markets are falling, you can check whether the cause has played out, and in this case he thinks it has. Markets have now priced in aggressive rate hikes, and a lot of leverage has been flushed out. News since Thursday — renewed concerns about Nvidia and the prospect of more aggressive export controls — "throws a little cold water on the economic outlook," and he would expect the Fed to be cautious about raising rates given that uncertainty, which may be why Fed-fund futures have pulled back on future hike expectations. "None of that guarantees markets will recover from here. But it tells me the shock that drove last week's pullback has played out. And a pullback you can explain is a lot less scary than one you can't."`,
+        tickers: [],
         curated: true,
       },
     ],
