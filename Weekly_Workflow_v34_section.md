@@ -3,6 +3,13 @@
 **Replaces the old §5 "run rescore_current_v3.py" step. That script and
 `rescore_v34.py` both implement the retired composite method — do not run either.**
 
+**Revision 2026-11-30 (C).** **Two Monday morning (America/Chicago) routines: transcripts + voice cards ~7:30am (auto-push), book proposals 8:00am; C reviews only the book proposals.**
+
+- **Part 1 — transcripts and voice cards, no review.** The routine fetches new Visser videos through Tactiq (Friday Pomp, Sunday solo), builds the Camillo weekly summary from his X posts using C's prompt ("Give me overview of key lessons and stocks that @ChrisCamillo is bullish on from previous week"), and commits those transcripts to `alphaplaybook-transcripts`. It then updates the voice cards only (`src/data/voiceCards.ts`) and pushes that change to `alphaplaybook` main automatically. C does not review the voice cards.
+- **Part 2 — book cycle, review required.** An 8:00am run (after Part 1 lands) scores the weekly book cycle and sends C the book proposals **inline in chat**. Book changes are applied and pushed to `alphaplaybook` main only after C approves: one commit, the book-cycle files staged explicitly, hash-verified against the tested result, aborting without pushing if main moved and the patch anchors fail. The cycle's dated worksheet, book-changes block, and cycle summary are also archived to `alphaplaybook-transcripts`.
+
+The 2026-11-16 handoff (`~/Downloads`, `cd ~/Desktop/alphaplaybook`, C runs the git sequence; "Claude cannot touch the repo") is **superseded** by this path; those steps remain in §5.0 as a fallback if the automated path is down.
+
 **Revision 2026-11-16 (C).** **Every file Claude hands over lands in `~/Downloads`.** Commands run it from there (`python3 ~/Downloads/<file>.py`), or move it into the repo first with an explicit `mv ~/Downloads/<file> <destination>` line. Never assume a file is already in `patches/` or the repo root. Commands still start with `cd ~/Desktop/alphaplaybook`. Prompted by the 11/16 cycle, whose sequence pointed at `patches/` and failed because the scripts were sitting in Downloads.
 
 **Revision 2026-11-13 (C).** **Transcripts move to a private GitHub repo: `hellocharlieguo/alphaplaybook-transcripts`.** Project files are no longer used for new transcripts (older ones there are an archive). C uploads each week's files on github.com; Claude clones or pulls the repo at the start of every cycle and runs `cycle_scan.py` on the whole folder, so the 28-day removal review is a count, not a recollection. File names: periods inside a date, a dash only between two dates, the voice's name somewhere in the name, `.txt` optional — `11.8.26 Visser Podcast.txt`, `11.7.26 Pomp Visser Podcast.txt`, `10.26-11.1 Camillo Grok Output.txt`. The main `alphaplaybook` repo is public, so transcripts never go there.
@@ -41,9 +48,28 @@ files are immutable snapshots; canonical tracks the newest reading of the book.
 
 ## 5.0 · Protocol
 
+**Current path (revision 2026-11-30).** Two automated routines run Monday mornings America/Chicago: Part 1 (transcripts + voice cards, auto-push) at **~7:30am** so it is live by 8:00, and Part 2 (book proposals) at **8:00am**. A Tuesday 8:00am check confirms Monday's daily-cron GitHub Action ran and alerts C only if it did not. C does not upload transcripts, download patches, or run git commands. Voice cards are not held for review. Book changes still wait for C's go-ahead.
+
+### Part 1 — Transcripts and voice cards (no review)
+
+1. The assistant fetches any new Visser videos through Tactiq (`https://tactiq.io/tools/youtube-transcript` — paste the URL, click "Get Video Transcript", download the `.txt`): Friday Pomp appearance, Sunday solo weekly. Only real new videos; never re-download or overwrite an existing file unless C explicitly asks. If Tactiq fails or the video has no captions, stop and report the failure — do not invent a transcript. Keep the transcript clean (no commentary added). Name files per the 2026-11-13 revision.
+2. The assistant builds the Camillo weekly summary from his X posts using C's prompt: "Give me overview of key lessons and stocks that @ChrisCamillo is bullish on from previous week". Name it like `11.23-11.29 Camillo Grok Output.txt`.
+3. The assistant commits the new transcript files to **`alphaplaybook-transcripts`** (private; transcripts never go to the public `alphaplaybook` repo).
+4. The assistant updates the voice cards only (`src/data/voiceCards.ts` — plain language, no internal vocabulary; `asOf` current) and **pushes that change to `alphaplaybook` main automatically**, with no review by C. One commit, that file staged explicitly (never `git add -A`), hash-verified. **Abort without pushing** if main has moved and the patch anchors fail.
+
+### Part 2 — Book cycle (review required)
+
+5. The 8:00am Part 2 run then scores the weekly book cycle: reads each new transcript **in full** (never keyword sampling); runs `cycle_scan.py --dir <the transcripts clone>` over the whole folder for the sweep, including the 28-day window; pulls the live public repo (`BASE_PORTFOLIO`, worksheet, `theme_map.json`); runs the data check (§5.4b), book changes (§5.11), and worksheet update. Voice-card text is already handled in Part 1 and is not re-held for review here.
+6. Optional: for the canonical Twelve Data capture, C may still run the packet commands in the superseded fallback below and attach `packet/cycle_YYYY-MM-DD.md`. Without it, the assistant scores on its own price pull and labels the numbers as such.
+7. At 8:00am the assistant sends C the **book proposals only**, shown **inline in chat** (data check, §5.11 book changes, freeze recommendation, weight table). The rest of the analysis is available on request. C no longer downloads files, runs patches, or receives a git command sequence to run.
+8. After C's go-ahead (or any edits C sends), the assistant applies the book patch and pushes to `alphaplaybook` main: **one commit**, files staged explicitly (`git add` only the changed book surfaces — typically the worksheet, `theme_map.json`, `bookSnapshot.ts`, SignalRadar chips, and the patch script; never `git add -A`), hash-verified against the tested result. **Abort without pushing** if main has moved and the patch anchors fail. A freeze still needs C's approval before `BASE_PORTFOLIO` / `PORTFOLIO_VERSION` / `systemMap` are changed.
+9. The assistant also archives that cycle's dated worksheet (`v34_worksheet_YYYY-MM-DD.html`), book-changes block, and cycle summary to `alphaplaybook-transcripts` at the repo root, alongside the transcripts (same convention as `v34_worksheet_2026-11-28.html`).
+
+**Superseded path (revision 2026-11-16), kept as a fallback** if the automated path is down. C no longer uses this unless the assistant says so.
+
 1. Upload the week's transcripts to **`alphaplaybook-transcripts`** on github.com (Add file → Upload files → Commit changes), named per the 2026-11-13 revision (`11.8.26 Visser Podcast.txt`, `11.3-11.9 Camillo Grok Output.txt`). That is the only place they need to go — no Project files, no desktop copies.
 2. Say **"run weekly workflow."**
-3. Claude, without waiting on anything from C:
+3. The assistant, without waiting on anything from C:
    - clones or pulls `alphaplaybook-transcripts` and picks every transcript dated after the last cycle;
    - reads each new one **in full** (never keyword sampling);
    - runs `cycle_scan.py --dir <the transcripts clone>` over the whole folder for the sweep, including the 28-day window;
@@ -56,9 +82,9 @@ files are immutable snapshots; canonical tracks the newest reading of the book.
    node book_changes.cjs
    open packet/
    ```
-   and attaches `packet/cycle_YYYY-MM-DD.md`. Without it, Claude scores on its own price pull and labels the numbers as such.
+   and attaches `packet/cycle_YYYY-MM-DD.md`. Without it, the assistant scores on its own price pull and labels the numbers as such.
 5. Receive: analysis, **data check (§5.4b)**, **book changes (§5.11)**, freeze recommendation, updated `v34_worksheet.html`, voice-card patches, and the git command sequence.
-6. Run the git sequence. **Claude cannot touch the repo** — it produces files and commands; execution is manual. Every file Claude delivers is downloaded to `~/Downloads`; the sequence either runs it from there or opens with the `mv ~/Downloads/... ` lines that put it in place (revision 2026-11-16).
+6. Run the git sequence. Under this fallback the assistant produces files and commands; execution is manual. Every file it delivers is downloaded to `~/Downloads`; the sequence either runs it from there or opens with the `mv ~/Downloads/... ` lines that put it in place (revision 2026-11-16).
 
 **Blockers are reported before numbers, never after.** A duplicate transcript
 capture, a stale `corr_matrix.json`, or a packet section that fell back to a raw
