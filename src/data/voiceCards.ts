@@ -6,6 +6,10 @@
 // no 'we' reactions (C). Book changes live in the worksheet and Portfolio tab, not here.
 // Visser card headline 10/01: 'LONG SCARCITY, SHORT ABUNDANCE' -> 'LONG SPEED, SHORT FRICTION'.
 //
+// 2026-11-30 weekly cycle — FREEZE RECOMMENDED (cybersecurity forward -> working; semis held at binding per C 11/30), pending C.
+// New transcripts (alphaplaybook-transcripts): Visser 11/28 (Pomp), 11/29 (solo); Camillo Grok 11/23-11/29.
+// Camillo position sizes come from community trackers, not from him - the card says so. Cards stay pure summaries.
+//
 // 2026-11-28 weekly cycle — FREEZE RECOMMENDED (cybersecurity forward -> working), pending C.
 // New transcripts (alphaplaybook-transcripts): Visser 11/21 (Pomp), 11/22 (solo); Camillo Grok 11/16-11/22.
 // No Visser after 11/22 (Thanksgiving) and no Camillo capture for 11/23-11/29. Cards stay pure summaries.
@@ -48,36 +52,36 @@ export const VOICES: VoiceSection[] = [
     name: 'Visser',
     headline: 'LONG SPEED, SHORT FRICTION',
     subtitle: 'Jordi Visser — macro framework for the AI and crypto economy',
-    asOf: 'November 22, 2026',
+    asOf: 'November 29, 2026',
     active: true,
     themes: [
       {
         name: 'The framework',
-        editorial: `A brutal week: the damage that had been confined to AI stocks spread to the whole market. The S&P 500 finished about 12% below its high, the VIX volatility index closed near 40, banks fell about 9.5% in a week and Taiwan had its worst week in 35 years. He has rarely seen institutional managers this "beaten," and he thinks they are realizing that "capitalism is being destroyed by AI": when competition moves this fast, no business can count on a lasting moat, so investors pay less for future earnings. "Nothing has really changed on the fundamental side." Inflation expectations fell from 2.70% to 2.13%, the lowest since 2024, while Fed officials still talk about raising rates. Several of his panic gauges have triggered, which in the past were followed by good three-month returns. His guess is that the year-end "pain trade" is a sharp rally that starts with a day when nearly every stock rises, likely once the Fed signals it has done enough.`,
+        editorial: `"Nothing has had a big shift in terms of AI," he says: earnings are still good and estimates are still rising around the world, but stock multiples have shrunk, so for now he is watching technical signals rather than fundamentals. Hedge funds have cut their market exposure to unusually low levels, and his cross-asset panic gauge has triggered, which in the past has marked areas where bottoms form. The question he is focused on is whether this becomes a V-shaped bottom, which historically gets back to record highs within about seven months, or a slower U. He expects a V, because he does not see a recession or falling earnings. The catalyst he is waiting for is the Fed's December 9 meeting: inflation expectations are near four-year lows while Fed officials still talk tough, New York Fed President Williams expects lower inflation in 2027, and Visser thinks inflation is peaking. "Super intelligence is the most deflationary thing you can have." He holds a lot of cash and has put only small amounts to work.`,
         tickers: [],
         curated: true,
       },
       {
         name: 'AI Buildout',
-        editorial: `"Every single company that came to the stage, demand is greater than supply" for computing power, he says of this week's Tomorrow X summit, and Micron has "in no way, shape or form" missed anything. Yet Nvidia has fallen from about $240 to about $145: investors no longer know what any company will look like in five years, so even growing businesses get lower valuations. He sees little risk of an AI bubble, because physics, the cost of capital and local opposition to data centers all slow how fast supply can be built, while demand keeps growing exponentially. Memory prices are cooling: the year-over-year rise in DRAM prices has given back about 80% of where it stood at the end of September. He was stopped out of his short-term trades in Micron, Marvell and Nvidia.`,
-        tickers: ['NVDA', 'MU'],
+        editorial: `Jensen Huang is back at Nvidia, but Visser says the uncertainty is not over: Huang still has to testify, and advanced chips were reportedly found at a company getting around export rules. Tighter export curbs have stalled data-center financing in Asia, and SpaceX is cutting the prices it charges to rent its computing power after Anthropic said it will not renew part of its contract. He calls this a slowdown and says that is not a bad thing: "It prevents a bubble. It prevents an overbuild." AI progress itself "is not slowing," and he says "I love how cheap the AI compute names are," with demand set to grow for years into robotics and self-driving. Memory prices are cooling quickly: DRAM prices that were about eight times their year-earlier level in mid-September are now roughly flat with a year ago and still falling.`,
+        tickers: ['NVDA'],
         curated: true,
       },
       {
         name: 'AI Applied',
-        editorial: `"Anyone who says these are not AI related is out of their mind." The FAA ground stop, outages at Chase, Bank of America, Wells Fargo and other banks, and outages reaching the NSA and Apple left people stockpiling water and generators. In his view every piece of human-written software can be hacked: "The only way to protect against the agent swarms is to have agent swarms protecting against the agent swarms." He now thinks AI applications are "a safer place to be than the compute side." He still says Eli Lilly "will be the biggest company in the world," because drug approval and manufacturing create a moat that AI cannot shortcut. Google released four Gemini models in about a month and, he says, has reached the point where its AI helps improve itself. He calls Anthropic's IPO a success: it traded near $2 trillion on day one, and quarterly reports will now show how fast the business is growing.`,
-        tickers: ['LLY', 'GOOGL'],
+        editorial: `AI shopping assistants are now emailing and texting people ahead of Black Friday. "Agentic commerce is going to increase every single day going forward," he says, even if it will not grow as fast as AI usage itself. He thinks AI's gains will flow mostly to the biggest companies and to small entrepreneurs, which sharpens the divide between workers and shareholders; programs like SpaceX giving shares to American children are one way companies may have to give back. Investors have meanwhile moved money into defensive sectors such as consumer staples and health care.`,
+        tickers: [],
         curated: true,
       },
       {
         name: 'Tokenized Rails',
-        editorial: `"Tokenization is going to happen. It is inevitable." He sees it as the bridge between traditional assets and cryptography, and expects next year to be "a massive year" for it, as people begin to doubt the security of their accounts and want to trade at any hour. Bitcoin itself has never been hacked; the Binance theft was a software or human failure. He points to new stocks being added every day to tokenized trading apps such as Liquid, and to the safety of moving money through fewer middlemen.`,
+        editorial: `"Tokenization is the most important thing to happen to the capital markets ever." He calls it one of the most important and least understood stories in markets: it changes how anyone can raise or access capital, down to investing pennies in a fraction of an asset. As agentic commerce grows, more activity will move on chain, and he believes that by the end of 2027 people will see they underestimated how much AI was merging with crypto.`,
         tickers: [],
         curated: true,
       },
       {
         name: 'Monetary',
-        editorial: `Bitcoin was near $60,000. In his new video, "Why Bitcoin Still Matters," he shows that this year it has moved with gold, against the dollar and against inflation-adjusted two-year interest rates, which sit about 2.6 points above expected inflation, a headwind for Bitcoin, gold and stocks alike. He still calls Bitcoin "the purest AI trade" and expects the rate headwind to turn, but he will not add until its price trend turns back up; in past cases like this, the following four months were almost always positive. Shares outstanding of the largest Bitcoin ETF are near a record, and financial advisers are the fastest-growing group of holders. Gold, silver and copper have all fallen as investors raise cash.`,
+        editorial: `With Bitcoin near $60,000, he sees it as roughly 30% a bet on liquidity and 70% a bet on innovation, and both are at their worst of the year: the dollar and inflation-adjusted two-year interest rates are near their highs, and the Fed sounds as hawkish as it has all year. It has traded alongside gold and silver, which have also fallen. It needs the Nasdaq and chip stocks to stabilize and the Fed to signal it is done; he points to what Bitcoin did after the Fed turned in 2018 and 2022. He thinks nobody should hold none, and nobody should hold only Bitcoin.`,
         tickers: ['BTC'],
         curated: true,
       },
@@ -87,19 +91,19 @@ export const VOICES: VoiceSection[] = [
     name: 'Camillo',
     headline: 'INFORMATION EDGE, NOT VIBES',
     subtitle: 'Chris Camillo — social arbitrage; a supporting voice that can point to ideas but not change themes',
-    asOf: 'wk of Nov 16 – Nov 22 · via Grok',
+    asOf: 'wk of Nov 23 – Nov 29 · via Grok',
     active: true,
     themes: [
       {
-        name: 'Amazon over the Anthropic IPO',
-        editorial: `Amazon is still by far his largest position, at roughly three quarters of his estimated portfolio. In a November 19 interview he said he will not buy the Anthropic IPO: Amazon, with AWS and its automated logistics, offers a better balance of risk and reward than a pure AI company, and open-source models may squeeze AI pricing even as they speed up adoption. Bloom Energy, about 4%, should benefit from stricter rules on how data centers get power, which favor cleaner and faster on-site power over traditional turbines. Robinhood, about 8%, is run "like a startup" and gains from the wealth younger investors will inherit. Smaller positions include TransAlta, SK Telecom (for its Anthropic stake), AMD, Micron and Amer Sports; he trimmed Take-Two.`,
-        tickers: ['AMZN', 'BE', 'HOOD'],
+        name: 'Ground truth over feelings',
+        editorial: `He posted few new stock calls this week. In a November 25 thread on a volatile day he wrote that painful days are part of building wealth over decades: "Days like today aren't an interruption… They're part of it." His advice: revisit your thesis, anchor it in what you can observe rather than in how the market feels, separate what has actually changed from what only feels different, and manage leverage, because "being right eventually means nothing if you can't afford to be wrong temporarily." On November 27 he said bearish takes on AI news are getting more attention than bullish ones, so he finds it hard to see sentiment turning soon. He has cut the leverage on his AI positions.`,
+        tickers: [],
         curated: true,
       },
       {
-        name: 'Fear and patience',
-        editorial: `He calls this a deep "fear cycle": the AI selloff and the political noise around data centers are driven by fear and misinformation more than by weaker businesses, much like the COVID crash, when obvious winners sold off with everything else. Even so, he is "fully levered down for weeks," "de-levered and waiting for things to rationalize," and "haven't started to add yet." He still runs a very concentrated book and accepts large drawdowns as the price of high long-term returns. During Nvidia's earnings call he joked that the company had replaced Jensen Huang with an AI chatbot.`,
-        tickers: [],
+        name: 'Still concentrated in Amazon',
+        editorial: `He does not publish his portfolio. Community trackers built from his posts and interviews estimate that Amazon, which he has called his top position, is about 70% or more of it, with Robinhood around 8% and Bloom Energy around 4% (bought on selloffs as a way to put power directly at data centers), and smaller stakes in TransAlta, SK Telecom, AMD and Micron. These are estimates, not his own figures. He has described Nvidia as a leveraged bet on the AI trade as a whole: "If the AI trade wins, Nvidia wins."`,
+        tickers: ['AMZN', 'HOOD', 'BE'],
         curated: true,
       },
     ],

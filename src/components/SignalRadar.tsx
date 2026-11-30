@@ -12,10 +12,10 @@ const glass: CSSProperties = {
 }
 
 const THEME_META: { name: string; tag: string; blurb: string; binding?: boolean }[] = [
-  { name: 'AI Buildout',     tag: 'Demand still exceeds supply', blurb: 'Visser: every company at the Tomorrow X summit said demand for computing power exceeds supply, even as Nvidia fell from about $240 to $145. Camillo prefers Amazon and Bloom Energy to buying the Anthropic IPO.' },
-  { name: 'AI Applied',      tag: 'Agent swarms', blurb: 'Visser: outages at banks, airlines and the FAA show every piece of software is exposed, and only AI defenders can stop AI attackers. He now calls applications such as Eli Lilly a safer place than compute.' },
-  { name: 'Tokenized Rails', tag: 'Inevitable', blurb: 'Visser: tokenization is inevitable and next year will be massive, as people start to doubt the security of their accounts. Camillo keeps Robinhood as his second-largest position.' },
-  { name: 'Monetary',        tag: 'Waiting for the turn', blurb: 'Bitcoin near $60,000. Visser ties it to inflation-adjusted two-year rates and waits for its price trend to turn up; inflation expectations hit the lowest since 2024 while the Fed still talks about hikes.' },
+  { name: 'AI Buildout',     tag: 'A slowdown, not a bust', blurb: 'Visser: export curbs, stalled data-center loans in Asia and cheaper rented computing power point to a slowdown that he says prevents an overbuild. He still loves how cheap AI chip stocks are; memory prices are cooling fast.' },
+  { name: 'AI Applied',      tag: 'Agentic commerce', blurb: 'Visser: AI shopping assistants mean agentic commerce will grow every single day. He expects AI gains to flow mostly to the largest companies, widening the gap between workers and shareholders.' },
+  { name: 'Tokenized Rails', tag: 'Least understood story', blurb: 'Visser: tokenization is the most important thing to happen to capital markets ever, and agentic commerce will move more activity on chain. Camillo\u2019s Robinhood stake is about 8% by tracker estimates.' },
+  { name: 'Monetary',        tag: 'Waiting on the Fed', blurb: 'Bitcoin near $60,000. Visser calls it 30% liquidity and 70% innovation, both at their worst of the year, and looks to the Fed\u2019s December 9 meeting for the turn.' },
 ]
 
 interface Holding { ticker?: string; category?: string }
