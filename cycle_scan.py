@@ -3,7 +3,7 @@
 cycle_scan.py v2 — theme-first sweep. Weekly Workflow 5.2 / 5.11. Revised 2026-09-29.
 
 Any voice may name a THEME or TREND. Tickers are DERIVED from themes via
-theme_map.json, never taken from a voice directly. Voices: Visser and Camillo.
+theme_map.json, never taken from a voice directly. Voices: Visser, Camillo and Hougan.
 ZaStocks was RETIRED 2026-11-02 (C): his files are recognised by name and
 ignored entirely, themes included. Visser and Camillo name-mentions are
 reported as HINTS for derivation, not as inputs.
@@ -15,7 +15,7 @@ reported as HINTS for derivation, not as inputs.
 Read-only. Prints a report; writes nothing.
 
 Voice is taken from the file name: 'Visser' or 'Pomp' -> Visser; 'Camillo' ->
-Camillo; 'ZaStocks' or 'Za' -> retired, ignored. Date is the LAST m_d(_yy) in the name,
+Camillo; 'Hougan' -> Hougan; 'ZaStocks' or 'Za' -> retired, ignored. Date is the LAST m_d(_yy) in the name,
 so a '9_21-9_27' window dates to 9/27. Unparseable names are reported, not guessed.
 
 Blocks:
@@ -93,6 +93,7 @@ def voice_of(name):
     n = name.lower()
     if "zastocks" in n or re.search(r"(^|[^a-z])za([^a-z]|$)", n): return "ZaStocks"
     if "camillo" in n: return "Camillo"
+    if "hougan" in n: return "Hougan"          # 2026-11-30 (C): supporting written voice; guest spots count too
     if "visser" in n or "pomp" in n: return "Visser"
     return None
 

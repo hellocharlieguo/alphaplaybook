@@ -12,10 +12,10 @@ const glass: CSSProperties = {
 }
 
 const THEME_META: { name: string; tag: string; blurb: string; binding?: boolean }[] = [
-  { name: 'AI Buildout',     tag: 'A slowdown, not a bust', blurb: 'Visser: export curbs, stalled data-center loans in Asia and cheaper rented computing power point to a slowdown that he says prevents an overbuild. He still loves how cheap AI chip stocks are; memory prices are cooling fast.' },
-  { name: 'AI Applied',      tag: 'Agentic commerce', blurb: 'Visser: AI shopping assistants mean agentic commerce will grow every single day. He expects AI gains to flow mostly to the largest companies, widening the gap between workers and shareholders.' },
-  { name: 'Tokenized Rails', tag: 'Least understood story', blurb: 'Visser: tokenization is the most important thing to happen to capital markets ever, and agentic commerce will move more activity on chain. Camillo\u2019s Robinhood stake is about 8% by tracker estimates.' },
-  { name: 'Monetary',        tag: 'Waiting on the Fed', blurb: 'Bitcoin near $60,000. Visser calls it 30% liquidity and 70% innovation, both at their worst of the year, and looks to the Fed\u2019s December 9 meeting for the turn.' },
+  { name: 'AI Buildout',     tag: 'Rental prices rising again', blurb: 'Visser: rental prices for every generation of AI chips are up since late September and nothing has changed. CoreWeave raised $4.3 billion at a lower cost and Hut 8 signed a $7.2 billion AI lease, even as chip stocks sold off.' },
+  { name: 'AI Applied',      tag: 'Security after the warning', blurb: 'Cybersecurity stocks jumped as Bitcoin fell after U.S. agencies urged faster encryption upgrades. Camillo says Amazon was never the underdog and calls the deal to run Meta’s AI agent on Amazon’s own chips wildly underappreciated.' },
+  { name: 'Tokenized Rails', tag: 'Escape velocity', blurb: 'Visser: tokenization is changing how capital markets are built. Hougan says tokenization and stablecoins have reached escape velocity. Camillo\u2019s Robinhood stake is about 8% by tracker estimates.' },
+  { name: 'Monetary',        tag: '$60,000 is the line', blurb: 'Bitcoin fell to around $52,000 in a week of encryption fears. Visser wants it back above $60,000 before calling the panic over; Hougan expects a grinding year where people buy it because it is cheap.' },
 ]
 
 interface Holding { ticker?: string; category?: string }
