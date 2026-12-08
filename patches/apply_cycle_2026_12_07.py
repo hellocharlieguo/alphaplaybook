@@ -3,11 +3,16 @@
 apply_cycle_2026_12_07.py - weekly cycle 2026-12-07 (covers Mon 11/30 - Sun 12/6).
 APPROVED BY C WITH CHANGES (12/7, 4:37pm CT). Revised accordingly.
 
-Verdict: FREEZE (C). One rung change in the worksheet: CIBR working -> binding, C's call
-12/7 (the data check had it logged as a proposal, not applied). TLN is ignored this week
-(not added, C). No ticker-set change. The deployed book stays v3.16 until the freeze
-surfaces (server cron BASE_PORTFOLIO / PORTFOLIO_VERSION, systemMap) are written - that
-v3.17 freeze patch is NOT in this script. SOXX stays at binding per C 11/30 - and this week's
+Verdict: CONFIRM THE BOOK (5.7, C 12/8), not a freeze. Deployed stays v3.16
+(2026-11-04-v3.16-drop-vst); no v3.17. One rung change in the worksheet only: CIBR
+working -> binding, C's call 12/7 (the data check had it logged as a proposal, not
+applied). TLN is ignored this week (not added, C). No ticker-set change. The deployed-book
+surfaces (server cron BASE_PORTFOLIO / PORTFOLIO_VERSION, systemMap) are not changed.
+2.93pp one-way drift vs deployed v3.16 recorded.
+(Correction 12/8: this docstring and the worksheet labels said 'freeze' in error; the
+commit message of ed02a69 said 'freeze' too. C confirmed on 12/8 that this is a
+confirm-the-book week.)
+SOXX stays at binding per C 11/30 - and this week's
 data check now agrees (GPU rental indexes up in December, AI-infrastructure financing
 reopened).
 
@@ -216,20 +221,20 @@ WS_NOTES = {
 }
 
 COMMENT_ANCHOR = "// 2026-11-30 CYCLE: FREEZE RECOMMENDED"
-COMMENT = ("// 2026-12-07 CYCLE: FREEZE (C 12/7). CIBR working->binding (C's call 12/7). TLN ignored this week (not added, C). "
+COMMENT = ("// 2026-12-07 CYCLE: CONFIRM THE BOOK (5.7, C 12/8) - deployed stays v3.16, no v3.17. CIBR working->binding (C's call 12/7), worksheet only. 2.93pp one-way drift vs deployed recorded. TLN ignored this week (not added, C). "
            "SOXX held binding per C 11/30 - 5.4b A now agrees (GPU rental up, financing reopened). "
            "AMZN band 0.85->0.95. Technicals: Grok Bot's Yahoo pull, closes through Mon 12/07. CORR = 11/28 matrix (unchanged). "
            "Comparison column = deployed v3.16.\n")
 
 H1_OLD = "&middot; 2026-11-30 &middot; FREEZE RECOMMENDED (CIBR &rarr; working; SOXX held binding per C) &middot; 7 names"
-H1_NEW = "&middot; 2026-12-07 &middot; FREEZE (C 12/7) &middot; CIBR working &rarr; binding (C) &middot; 7 names"
+H1_NEW = "&middot; 2026-12-07 &middot; CONFIRM THE BOOK (C 12/8), v3.16 held &middot; CIBR working &rarr; binding (C, worksheet only) &middot; 7 names"
 
 HDR_ANCHOR = ('<div class="sub" style="border-left:3px solid var(--pin);padding-left:10px;margin-top:10px;color:var(--dim)">'
               '<b style="color:var(--text)">2026-11-30 &mdash;')
 HEADER = (
     '<div class="sub" style="border-left:3px solid var(--pin);padding-left:10px;margin-top:10px;color:var(--dim)">'
-    '<b style="color:var(--text)">2026-12-07 &mdash; CYCLE: FREEZE (C 12/7). CIBR working &rarr; binding, C&rsquo;s call 12/7; makeup flag (~53% pure-play) stays open. TLN ignored this week (not added, C). '
-    'SOXX held at binding per C 11/30, and the data check now agrees. No ticker-set change. Engine drift 2.9pp one-way vs deployed v3.16.</b><br><br>'
+    '<b style="color:var(--text)">2026-12-07 &mdash; CYCLE: CONFIRM THE BOOK (&sect;5.7, C 12/8). Deployed stays v3.16 (no v3.17). CIBR working &rarr; binding, C&rsquo;s call 12/7, recorded in the worksheet only; makeup flag (~53% pure-play) stays open. TLN ignored this week (not added, C). '
+    'SOXX held at binding per C 11/30, and the data check now agrees. No ticker-set change. Engine drift 2.93pp one-way vs deployed v3.16, recorded.</b><br><br>'
     '<b>Blockers.</b> None for scoring. <code>cycle_scan.py</code> skipped all four Hougan files as &ldquo;no voice&rdquo; - fixed in this patch '
     '(his themes: bitcoin, tokenization, frontier models). Twelve Data key not on the machine: technicals are a Yahoo pull, closes through Mon 12/07 '
     '(method reproduces the 11/30 numbers on the 11/30 cutoff).<br><br>'
