@@ -52,12 +52,40 @@ function marketSessionDate(now = new Date()) {
   }).formatToParts(now)) parts[p.type] = p.value
   const ymd = `${parts.year}-${parts.month}-${parts.day}`
   const minutes = Number(parts.hour) * 60 + Number(parts.minute)
-  if (minutes >= 9 * 60 + 30) return ymd
   const d = new Date(`${ymd}T12:00:00Z`)
-  d.setUTCDate(d.getUTCDate() - 1)
+  if (minutes < 9 * 60 + 30) d.setUTCDate(d.getUTCDate() - 1)
+  // Weekend -> Friday's session (2026-12-11 fix). Runs land 8-16h late, so Friday's
+  // 23:17 UTC run can arrive Saturday daytime; dated Saturday, the weekend guard
+  // skipped it and Friday's close was never recorded. Re-recording Friday is safe:
+  // on weekends Finnhub c = Friday close, pc = Thursday close, and the snapshot
+  // update recomputes from the stored prior day (backup runs exit if it exists).
+  while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() - 1)
   return d.toISOString().slice(0, 10)
 }
 const TODAY = marketSessionDate()
+
+// MARKET-HOURS GUARD (2026-12-11 fix). GitHub delays scheduled runs 8-16h. A run
+// that lands while the market is open has no close to record: on 12/11 the 00:47 UTC
+// backup fired at 10:49 ET, marketSessionDate() returned 12/11, and it wrote a
+// snapshot from intraday prices. A delayed primary in the same window would also
+// overwrite a finished row. So Mon-Fri 09:30-16:15 ET (wall clock), main() exits
+// before Step 1 and writes nothing; the next run after 16:15 ET records the close.
+// 16:15 (not 16:00) lets closing prints settle. Holidays and half days just exit.
+const MARKET_OPEN_MIN = 9 * 60 + 30
+const CLOSE_SETTLED_MIN = 16 * 60 + 15
+function etClock(now = new Date()) {
+  const parts = {}
+  for (const p of new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York', weekday: 'short',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(now)) parts[p.type] = p.value
+  return { dow: parts.weekday, minutes: Number(parts.hour) * 60 + Number(parts.minute), hhmm: `${parts.hour}:${parts.minute}` }
+}
+function duringMarketHours(now = new Date()) {
+  const { dow, minutes } = etClock(now)
+  if (dow === 'Sat' || dow === 'Sun') return false
+  return minutes >= MARKET_OPEN_MIN && minutes < CLOSE_SETTLED_MIN
+}
 
 // ============================================================================
 // PLAY 1: NARRATIVE PIPELINE
@@ -1937,6 +1965,12 @@ async function main() {
   console.log('╚══════════════════════════════════════════╝')
   console.log(`Date: ${TODAY}`)
   console.log(`Time: ${new Date().toISOString()}`)
+
+  // Market-hours guard (2026-12-11): no close yet -> write nothing. See duringMarketHours().
+  if (duringMarketHours()) {
+    console.log(`\nMarket open (${etClock().dow} ${etClock().hhmm} ET) - today's session has not closed. No snapshot written; the next run after 16:15 ET records the close.`)
+    return
+  }
 
   // Trading-day guard. The cron fires nightly, but US markets trade Mon-Fri. On a
   // weekend run there's no new close, so the P&L pipeline would re-apply the prior
