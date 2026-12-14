@@ -16,7 +16,7 @@ export const BOOK = {
   version: "2026-11-04-v3.16-drop-vst",
   count: 7,
   total: 100,
-  generatedAt: "2026-12-07T13:40:58.680Z",
+  generatedAt: "2026-12-14T21:26:30.811Z",
   sleeves: [
   {
     "name": "AI Applied",

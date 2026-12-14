@@ -6,6 +6,11 @@
 // no 'we' reactions (C). Book changes live in the worksheet and Portfolio tab, not here.
 // Visser card headline 10/01: 'LONG SCARCITY, SHORT ABUNDANCE' -> 'LONG SPEED, SHORT FRICTION'.
 //
+// 2026-12-14 Part 1 voice-card update (auto-push, no review per C 11/30). Cards stay pure summaries.
+// New sources (alphaplaybook-transcripts): Visser 12/8 (Bitcoin Magazine), 12/10 (Coin Stories), 12/12 (Pomp), 12/13 (solo);
+// Camillo Grok 12/7-12/13, 12/8 Unusual Bets, 12/12 Stock Sharks; Hougan 12/9 CIO memo (signed), 12/8 Milk Road, 12/13 Altcoin Daily.
+// Camillo position sizes come from a community tracker, not from him - the card says so.
+//
 // 2026-12-07 Part 1 voice-card update (auto-push, no review per C 11/30). Cards stay pure summaries.
 // New sources (alphaplaybook-transcripts): Visser 12/5 (Pomp), 12/6 (solo); Camillo Grok 11/30-12/6 and the
 // 12/3 Words of Rizdom debate; Hougan 12/1 CIO memo (signed), 12/1 Wolf Of All Streets, 12/4 Rob Wallace | Bitcoin News.
@@ -62,36 +67,36 @@ export const VOICES: VoiceSection[] = [
     name: 'Visser',
     headline: 'LONG SPEED, SHORT FRICTION',
     subtitle: 'Jordi Visser — macro framework for the AI and crypto economy',
-    asOf: 'December 6, 2026',
+    asOf: 'December 13, 2026',
     active: true,
     themes: [
       {
         name: 'The framework',
-        editorial: `He sees a V-shaped bottom forming, but says the market "has a cap on it until the Fed indicates it's happy with its progress on inflation." The S&P 500 closed above its opening price eight days in a row after the low made the Friday before Jensen Huang was reinstated, only the second such streak since COVID, and it came right after the index was deeply oversold; two other breadth and quality signals he tracks also fired, and historically they have mostly been followed by gains. Systematic funds have sold about $270 billion of global stocks over three months, one of the biggest unwinds in five years, so they have "almost nothing left to sell," and company buybacks are running. The economy is strong: jobless claims are at record lows and unemployment keeps falling, so he says the Fed will raise rates "no question," with real two-year yields at new highs and the dollar still climbing. He does not expect new all-time highs in the next three months; if the Fed hikes by half a point he expects a retest of the lows, an area where he would look to buy. What would make him much more bullish is a Fed that signals it is done, or inflation coming down. He admits he was wrong to expect the AI trade to consolidate rather than break down.`,
+        editorial: `"The stock market is becoming a meme coin," he says. AI is moving so fast that no one can value companies years out, so prices run on liquidity, not fundamentals. This year S&P 500 earnings rose about 34% while the index was up only about 7%, and he quotes Ben Horowitz: "There's no long term anymore." He thinks stocks could end up unchanged over 10 to 15 years even as earnings and the economy grow, which he called on The Pomp Podcast (Dec 12) "a different form of deleveraging," with no recession because governments will print to stop a crash. Two forces are draining liquidity: a Fed that just raised rates while the four-month average of super-core inflation is at its highest since 2024, and AI uncertainty, which he sees as structural and permanent. He admits he got both wrong this year. He looks for a V-shaped recovery and a higher market next year, is "more interested in buying panics," and says a Fed that signals it is on hold would be enough. But his cross-asset risk monitor shows "no signal to be putting risk on" yet, rallies will now last two or three months, and "the buy and hold world is over."`,
         tickers: [],
         curated: true,
       },
       {
         name: 'AI Buildout',
-        editorial: `"The one thing nobody can argue is that the progress continues to accelerate." Faster models mean more adoption and more demand for compute, a cycle he calls self-reinforcing, and big deals keep landing while the stocks are down: CoreWeave signed a $4.3 billion loan at lower cost, Hut 8 signed a $7.2 billion AI lease, and GPU rental prices have risen for every chip generation since late September. He reads the gaps higher in chip stocks (SMH), memory and optical names as "island bottoms" that should hold. His 100-name AI portfolio is still up about 25% for the year but about 31% below its high, so "the AI trade is going to have to go through some healing." On Nvidia he says he has no interest in the stock itself; what mattered to him from Huang's hearing was that the market low has held.`,
-        tickers: ['SMH'],
+        editorial: `AI valuations have been crushed even as profits soared: Nvidia's expected earnings are up 111% this year while the stock is down 30%, all 20 semiconductor stocks in one index saw their multiples shrink, and SanDisk is up close to 200% for the year yet 70% below its high. He expects AI growth to slow next year after this year's surge, with DRAM prices starting to ease, and on Bitcoin Magazine (Dec 8) he noted Sam Altman and Oracle suggesting capital needs may be peaking, which would be "a very good thing for the Fed." On Coin Stories (Dec 10) he said Jensen Huang's time at Nvidia is "finite," the company will never be the same, and "Nvidia as an investment has got a cap" as AI starts doing chip design; he also sees chip-design software makers Cadence and Synopsys as more exposed. He calls compute cyclical: "Micron will never trade a 20 PE, but if it's a 3 PE, I can see it go to a 6." The neoclouds have problems but are "not systemic."`,
+        tickers: [],
         curated: true,
       },
       {
         name: 'AI Applied',
-        editorial: `"I see no chance that AI doesn't disrupt all businesses," he says, pointing to Leopold Aschenbrenner's new letter, which suggests 400 of the S&P 500 companies could be disrupted. He thinks productivity and profit margins will surprise next year and spread beyond tech to banks and others, and funds have been telling him how much Anthropic's Claude is now part of their business. His warning: "speed now cuts both ways. It builds demand… but it also erodes the businesses that serve it." He now mostly uses Anthropic's Opus 5.5 and is using Google's Neon more, and says anyone not yet using AI agent tools has already fallen behind.`,
+        editorial: `"The breakthrough that happened is not agents, it's agent swarms," he said on The Pomp Podcast (Dec 12), echoing Sam Altman: thousands of AI agents working together are now solving math problems humans could not crack for 167 years. His new paper argues next year is about selling "tasks, not tokens." Tokens are groceries; OpenAI and Anthropic will sell finished dinners, building whole departments or businesses for big companies for as much as a billion dollars, while keeping their best models unreleased. He calls Anthropic, with $12 million of revenue per employee versus under $1 million when Google went public in 2004, "probably the most important company in the world," but thinks it, OpenAI and SpaceX could end up effectively nationalized and never join the S&P 500, cutting the index off from its best new companies. AI-native startups that never go public will compete with incumbents, and he expects governments to end up taxing the robots as corporate margins explode. On Coin Stories (Dec 10) he said the biggest surprise next year will be that "the deflationary pressures of AI show up," and if markets are wrong about sticky inflation, "maybe we get a 20% rally."`,
         tickers: [],
         curated: true,
       },
       {
         name: 'Tokenized Rails',
-        editorial: `He says he now thinks of his portfolio in terms of tokens rather than stocks and bonds, because tokenization is changing how capital markets work and would let people own private companies too. This year taught him that AI's huge capital needs, together with a 6% government deficit, drain money from other assets, hurting stock multiples and bond prices; he believes Bitcoin benefits from the shift to tokens, but only if it survives this test. Crypto beyond Bitcoin held up: his 46-name crypto index was down about 4% in December versus a double-digit drop for Bitcoin, with Zcash and Near up sharply, and it is down 13% for the year against Bitcoin's 41%.`,
-        tickers: [],
+        editorial: `He argues the encryption threat is far bigger for traditional finance than for Bitcoin, because the same math protects banks, payments and governments: "A central bank can create liquidity. It cannot print cryptographic integrity." Upgrading thousands of interconnected banks built on decades of old code is, in his view, close to impossible and hugely expensive, and "a system can only be as strong as its weakest link" (Bitcoin Magazine, Dec 8). Drawing on Lehman Brothers and Silicon Valley Bank, he warns that hacks at a handful of small banks could set off a crisis of trust, and he expects a "bankpocalypse" to be a story next year. He compares it to BlackBerry losing to the iPhone, which could push security updates overnight. He asked ChatGPT, Claude, Grok and Gemini whether Bitcoin and Ethereum or the whole financial system would be easier to upgrade, and all four picked the blockchains. That, he says, speeds up tokenization: "The vault for assets will be the blockchain," with Bitcoin underneath. Hedge fund leverage is at its highest since the Fed began tracking it in 2013, and he sees a "perma deleveraging." One trade he likes is Bitcoin against regional banks (KRE).`,
+        tickers: ['KRE'],
         curated: true,
       },
       {
         name: 'Monetary',
-        editorial: `Bitcoin fell below $50,000 after Anthropic's cryptography papers, an NSA warning and Cloudflare's CEO raised fears that its encryption could be broken sooner than expected. It is now unchanged over five years and well below its 200-week average, and he says it is trading "the way that it should" on the news: this is capitulation, and the community has to upgrade the network. "Bitcoin cannot become the asset it aspires to be without proving it can survive the threats." He bought a little as a rebalance but will not add size until it is back above its 200-day and 200-week averages: "60,000 is now your line in the sand." Tight liquidity, meaning high real rates, a strong dollar and widening junk-bond spreads, has weighed on it all year. He still holds it as a permanent part of his portfolio.`,
+        editorial: `He was "not at any point scared" by the quantum panic that sent Bitcoin back to around $50,000, where it was five years ago, and on Coin Stories (Dec 10) said the community's galvanized response impressed him more than any asset he has seen. He thinks AI's math advances may have cut the timeline to an encryption break from, say, 10 years to five, and notes Bitcoin started rolling over in October, when Silicon Valley already knew. Elon Musk said Bitcoin is safe for now and easy to upgrade, and even a hard fork "is not the worst thing in the world." If he is right, "very quickly Bitcoin should go back above 60,000," and once developers agree a workable plan, "people underestimate how fast Bitcoin will go up"; on Bitcoin Magazine (Dec 8) he said "the price will get ahead of the news." Weaker credit and high real two-year yields still weigh on it. He says Bitcoin "soars" if the Fed signals it is done hiking as inflation cools, expects big years for Bitcoin, gold and silver, and calls Bitcoin "the S&P 500 of the future" as money rotates out of a stock market that has lost its anchor.`,
         tickers: ['BTC'],
         curated: true,
       },
@@ -101,24 +106,30 @@ export const VOICES: VoiceSection[] = [
     name: 'Camillo',
     headline: 'INFORMATION EDGE, NOT VIBES',
     subtitle: 'Chris Camillo — social arbitrage; a supporting voice that can point to ideas but not change themes',
-    asOf: 'wk of Nov 30 – Dec 6 · via Grok',
+    asOf: 'wk of Dec 7 – Dec 13 · via Grok',
     active: true,
     themes: [
       {
-        name: 'Weigh imperfect information',
-        editorial: `His biggest post of the week (Nov 30) relayed what a friend hears from top people building frontier AI: "every one of them would give up their entire fortune to go back in time and turn AI off." In replies he said their worry is that AI is improving itself faster than anyone can manage the risks, and "the upside can be extraordinary and the risks existential. both can be true." He framed sharing it as an investing skill: "learning to weigh imperfect information without letting your biases dictate what you accept is a fundamental skill in investing." His advice for acting on it: "assign probabilities to the various scenarios, assess the risk/reward of each and invest accordingly."`,
+        name: 'YouTube over cable',
+        editorial: `On Unusual Bets (Unusual Whales, Dec 8) he placed his bet: by the end of 2027, Americans will spend more time watching YouTube than every cable channel in America combined. On X the next day he wrote: "Not a question of if. Just when." He cited Nielsen data from August putting YouTube at about 15.8% of all US TV viewing against 18.9% for all of cable, after cable fell from 22.5% and YouTube rose from 13.1% over the prior 12 months. He said the view comes from his own life (he has watched TV "probably less than 5 hours this year") and that AI adds tailwinds through better production and more personalized recommendations: "It's an unstoppable force." His summary: "traditional cable TV basically monetizes scarcity," while "YouTube monetizes abundance." He called the shift "a massive headwind for Netflix." On Google, which owns YouTube, he said he has been both long and short "about eight times," because AI queries put its search business, "80 plus percent of their revenue," at risk.`,
         tickers: [],
         curated: true,
       },
       {
-        name: 'Still concentrated in Amazon',
-        editorial: `"$AMZN was never the underdog," he posted on December 1, adding that "the Muse-Graviton tie up is wildly underappreciated," after AWS said Meta's Muse agent runs on tens of millions of Amazon's Graviton chips. He said the stock's muted move that day was due to a $15 billion note Amazon issued that morning. He also posted Bloom Energy's ticker without comment. He does not publish his portfolio; a community tracker built from his public comments estimates Amazon at about 73%, Robinhood about 8% and Bloom Energy about 4%, with smaller stakes in TransAlta, SK Telecom, AMD and Micron. These are estimates, not his own figures.`,
-        tickers: ['AMZN', 'BE'],
+        name: 'The Amazon call, explained',
+        editorial: `On Stock Sharks: The Deep End with Sheraz Ali (Dec 12) he walked through his big Amazon trade from this year. He had been in it for weeks expecting strong AWS numbers and added as the stock kept falling; the one worry was data center spending of "like 200 billion." After Microsoft's CEO explained that its build-out could be redirected, he was sure Amazon's Andy Jassy would get the same question on the earnings call, and "he answered it beautifully, even better than Microsoft": the most expensive part of a data center, the racks, goes in last, so in a worst case Amazon could simply not finish it. "They're an elite management team," he said, though he still put the odds of a surprise at "a 10% chance-ish." He said he was down about "eight, eight and a half" million before the call and "made 10 million in one day off that trade." He does not publish his portfolio; a community tracker built from his public comments still estimates Amazon at about 73%, Robinhood about 8% and Bloom Energy about 4%. These are estimates, not his own figures.`,
+        tickers: ['AMZN'],
         curated: true,
       },
       {
-        name: 'Stocks over the doubters',
-        editorial: `In a three-and-a-half-hour Words of Rizdom debate with 15 investing skeptics (released Dec 3), he argued that stocks are the best investment a person can make. On AI: "There's never been a change in my lifetime that has hit us that's as big or coming at us as fast as AI," and there will be "more winners and more losers than we've ever seen." He said ordinary investors can use AI to find public ways to own a trend, giving SK Telecom's stake in Anthropic as an example. He told a guest using 7x leverage it was "full on degenerate behavior," and recommends little or no leverage for most people. Later he wrote: "The best time to be reckless is when you're young. The trick is growing out of it."`,
+        name: 'The next AI trade is physical',
+        editorial: `On Stock Sharks (Dec 12) he said he is "still massively invested in the infrastructure of AI" because it is "the clearest cut winner," but that "one of the biggest AI trades is still ahead of us": picking winners and losers in a world run by AI. He expects incumbents with decades of logistics, supply chains and manufacturing to benefit rather than be displaced, since their work "requires more than intelligence." He called physical, or embodied, AI "the most interesting sector in the world," with an enormous market and built-in moats because building and deploying robots takes time. He expects "the first signs of a scalable robot in 2027 from multiple companies," with early deployments at big companies in 2028, and said the companies he has spoken with want robots because they cannot hire enough people, not to replace workers. On who leads in the US: "You can never count Tesla out," and he named Apptronik, a private Austin company he is close to, as likely one of the top two to three globally. He has invested privately in robotics for years.`,
+        tickers: [],
+        curated: true,
+      },
+      {
+        name: 'No such thing as a sure thing',
+        editorial: `On Stock Sharks (Dec 12) he said roughly eight of about 80 high-conviction trades over 18 years went bad. The worst was Restaurant Brands: he went all in on the Popeyes chicken sandwich and the Impossible Whopper, but Tim Hortons, 60-some percent of the company, had a "devastating quarter," and he lost a third of his net worth. His lesson: "You got to be devil's advocate on your own thesis." He also lost seven figures on Jakks Pacific when a fund that had held it for years dumped about 10% of the company on a blowout earnings day. "There is no such thing as a sure thing in investing," he said. He will sometimes put 20% of his liquid net worth into options on one trade, but most high-conviction bets today risk 5 to 10%. On X (Dec 8) he told a follower he trades options "with a fraction of my account." On Unusual Bets (Dec 8) he said the fears of people building frontier AI are real, and that he is spreading his money across banks and brokerages in case one gets hacked.`,
         tickers: [],
         curated: true,
       },
@@ -126,23 +137,29 @@ export const VOICES: VoiceSection[] = [
   },
   {
     name: 'Hougan',
-    headline: 'QUIET DAYS, NOT LOUD ONES',
+    headline: 'THE BEST OF ALL POSSIBLE TIMELINES',
     subtitle: 'Matt Hougan — Bitwise CIO; a supporting written voice from the weekly CIO memo',
-    asOf: 'December 4, 2026',
+    asOf: 'December 13, 2026',
     active: true,
-    sourceUrl: 'https://www.youtube.com/watch?v=CScqidBWS80',
-    sourceLabel: 'Bitwise CIO: AI Just Put Bitcoin On A 12-Month Clock (Rob Wallace | Bitcoin News)',
+    sourceUrl: 'https://www.youtube.com/watch?v=Js4Y8vf_TRY',
+    sourceLabel: 'We\'ve Never Seen This Before in Crypto History (Altcoin Daily)',
     themes: [
       {
-        name: 'Bitcoin makes its money on the quiet days',
-        editorial: `Is bitcoin just a risk asset? "According to the data: no, no, no," he writes in his December 1 memo. Its 90-day correlation with the Nasdaq-100 has never been "high" since 2020 and today sits around 0.5, meaning the index explains about 25% of bitcoin's returns. People think otherwise because the media writes about correlation on days when tech stocks move 5% or more, and on those rare days bitcoin does follow. But those days account for just 3.4% of bitcoin's price movement this decade. Bitcoin is up about 8.4x since the start of 2020; owned only on the 98 days when the Nasdaq-100 moved 3% or more, it would have lost 59%, while owned only on days it moved less than 1%, it would have made 7.8x. "Everyone pays attention to bitcoin when the market is screaming. The secret truth is that, historically, it makes its money when no one is looking."`,
-        tickers: ['BTC', 'QQQ'],
+        name: 'A Goldilocks deadline for the post-quantum upgrade',
+        editorial: `In his December 9 memo, "The Best of All Possible Timelines," he writes that bitcoin fell from roughly $60,000 on December 2 to $41,000 on December 5, a 31% drop and its biggest three-day fall since March 2020, after Anthropic and OpenAI found weaknesses in elliptic curve cryptography, the math behind banks, the internet and many blockchains. He admits that at one point "even I was worried," but he has "done a 180." Crypto always knew it would have to upgrade; instead of a sudden "Q-Day," it got a threat that looks 12-36 months away, a "Goldilocks" timeframe. Solana has committed to finishing its upgrade by Q1 2027, Ethereum is targeting the end of 2027, and Bitcoin developers are pushing to have proposals in by January 2027. If leading blockchains deliver over the next 6-12 months, he believes they "will exit stronger than ever" and the market will return to new all-time highs. On Milk Road (Dec 8), he said "it's not a drill," but the lock is weakened, not broken, and if the chains hit their own deadlines "the bottom is strongly in."`,
+        tickers: ['BTC', 'ETH', 'SOL'],
         curated: true,
       },
       {
-        name: 'The cryptography scare pulls the timeline forward',
-        editorial: `On Rob Wallace's Bitcoin News (Dec 4), he said it appears AI labs have made a mathematical breakthrough that shortens the time banks, the internet and Bitcoin have to move to post-quantum cryptography: "we've shrunk the window to act to something that looks like 12 months instead of like 36 months." He thinks that is enough time, and "having a trillion dollars at risk is a heck of an incentive." He would lose confidence if Bitcoin's developers could not agree on a path to upgrade in time, and expects the market to welcome more detail from the labs because it would reduce uncertainty. On The Wolf Of All Streets (Dec 1), he said November looked "closer to capitulation," with outflows across the board; he agreed miners were selling and added that crypto treasury companies are too, but "I think we're past the bulk of it." He expects a "grindy contrarian" year in which people buy bitcoin "because it's a discount."`,
-        tickers: [],
+        name: 'Forced selling, a slower institutional return, and Satoshi\'s coins',
+        editorial: `On Milk Road (Dec 8), he said the slide from about $60,000 to $50,000 was a fair reaction to the news, while the drop into the low 40s was weekend "procyclical deleveraging" as leveraged traders were forced out and margin loans were called: "I do think we're past that." He expects new institutional allocations to slow by "at least 3 months and maybe 6 months," because advisor meetings are now about cryptography rather than bitcoin's role in a portfolio, while longtime bitcoiners may be the first money back. On Satoshi's coins, he says Bitwise takes no position; letting them be stolen or seizing them both have major issues, and he likes middle-ground ideas such as Nic Carter's salvage proposal. He expects chains with no upgrade plan to be punished, sees Starknet and Near as well placed, and expects some money to move from bitcoin into other stores of value like Zcash and Ethereum, calling this "an immaculate moment" for Ethereum. Unlike 2018-2019, "I can see clearly what pulls us out of this crisis."`,
+        tickers: ['BTC', 'ETH', 'ZEC', 'NEAR', 'STRK'],
+        curated: true,
+      },
+      {
+        name: '2027: grindy, not euphoric',
+        editorial: `On Altcoin Daily (Dec 13), he said 2027 will be a great year for crypto "if leading blockchains can execute on the transition to new forms of cryptography." His three predictions: bitcoin upgrades before any single wallet faces a meaningful threat; "a grindy bull market, not a euphoric bull market," with lower volatility than this year; and a Fed that raises rates less than the market has priced in. He puts the odds of a new bitcoin all-time high next year at "something like 20%," sees a positive year as substantially more likely, and expects a "rounding bottom" rather than a V as institutions take three to six months to digest the news. The fear and greed index sits at "a three or a four"; "I'm personally at like a 40." Asked to pick for the next two to three years, he agreed with the host's "60 to 40" lean toward Ethereum over bitcoin on rebound potential, while bullish on both. He flagged possible year-end tax-loss selling if Congress applies a 30-day wait before rebuying retroactively, calling any short-lived weakness "more an opportunity than a risk."`,
+        tickers: ['BTC', 'ETH'],
         curated: true,
       },
     ],
