@@ -12,10 +12,10 @@ const glass: CSSProperties = {
 }
 
 const THEME_META: { name: string; tag: string; blurb: string; binding?: boolean }[] = [
-  { name: 'AI Buildout',     tag: 'Rental prices rising again', blurb: 'Visser: rental prices for every generation of AI chips are up since late September and nothing has changed. CoreWeave raised $4.3 billion at a lower cost and Hut 8 signed a $7.2 billion AI lease, even as chip stocks sold off.' },
-  { name: 'AI Applied',      tag: 'Security after the warning', blurb: 'Cybersecurity stocks jumped as Bitcoin fell after U.S. agencies urged faster encryption upgrades. Camillo says Amazon was never the underdog and calls the deal to run Meta’s AI agent on Amazon’s own chips wildly underappreciated.' },
-  { name: 'Tokenized Rails', tag: 'Escape velocity', blurb: 'Visser: tokenization is changing how capital markets are built. Hougan says tokenization and stablecoins have reached escape velocity. Camillo\u2019s Robinhood stake is about 8% by tracker estimates.' },
-  { name: 'Monetary',        tag: '$60,000 is the line', blurb: 'Bitcoin fell to around $52,000 in a week of encryption fears. Visser wants it back above $60,000 before calling the panic over; Hougan expects a grinding year where people buy it because it is cheap.' },
+  { name: 'AI Buildout',     tag: 'Orders up, rentals split', blurb: 'Broadcom raised its 2027 AI chip forecast to $125 billion and says demand still outruns supply. Visser sees memory prices easing and AI growth slowing next year; posted GPU rental prices rose in December while traded prices fell.' },
+  { name: 'AI Applied',      tag: 'More cyber defense than ever', blurb: 'Hougan: AI has made cyber attacks cheaper, so spending on defense only grows. Visser says the cost of upgrading encryption will hit the S&P 500. Camillo explains his Amazon call: the costliest part of a data center goes in last.' },
+  { name: 'Tokenized Rails', tag: 'The vault will be the blockchain', blurb: 'Visser argues blockchains are far easier to upgrade than the banking system, which speeds up tokenization. Hougan says a blockchain-based financial system is certainly coming.' },
+  { name: 'Monetary',        tag: 'A Goldilocks deadline', blurb: 'Bitcoin fell from $60,000 to $41,000 in three days on the encryption news, then recovered to around $50,000. Hougan calls the 12-36 month upgrade window Goldilocks; Bitcoin funds took in $571 million last week, their first inflow week since October.' },
 ]
 
 interface Holding { ticker?: string; category?: string }

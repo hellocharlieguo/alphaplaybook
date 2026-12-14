@@ -13,76 +13,83 @@ export interface Holding {
 export interface Sleeve { name: string; weight: number }
 
 export const BOOK = {
-  version: "2026-11-04-v3.16-drop-vst",
-  count: 7,
+  version: "2026-12-14-v3.17-add-pltr",
+  count: 8,
   total: 100,
-  generatedAt: "2026-12-14T21:26:30.811Z",
+  generatedAt: "2026-12-14T22:15:33.617Z",
   sleeves: [
   {
     "name": "AI Applied",
-    "weight": 53
-  },
-  {
-    "name": "AI Buildout",
-    "weight": 16.8
+    "weight": 57.2
   },
   {
     "name": "Monetary",
-    "weight": 16.8
+    "weight": 15.7
+  },
+  {
+    "name": "AI Buildout",
+    "weight": 14.5
   },
   {
     "name": "Tokenized Rails",
-    "weight": 13.4
+    "weight": 12.6
   }
 ] as Sleeve[],
   holdings: [
   {
-    "ticker": "SOXX",
-    "weight": 16.8,
-    "theme": "AI Buildout",
-    "minWeight": 8.4,
-    "action": "Add"
-  },
-  {
     "ticker": "IBIT",
-    "weight": 16.8,
+    "weight": 15.7,
     "theme": "Monetary",
-    "minWeight": 8.4,
+    "minWeight": 7.9,
     "action": "Add"
   },
   {
     "ticker": "CIBR",
-    "weight": 15,
+    "weight": 14.6,
     "theme": "AI Applied",
-    "minWeight": 7.5,
+    "minWeight": 7.3,
     "action": "Add"
   },
   {
-    "ticker": "LLY",
-    "weight": 13.4,
-    "theme": "AI Applied",
-    "minWeight": 6.7,
-    "action": "Trim"
-  },
-  {
-    "ticker": "XBI",
-    "weight": 13.4,
-    "theme": "AI Applied",
-    "minWeight": 6.7,
+    "ticker": "SOXX",
+    "weight": 14.5,
+    "theme": "AI Buildout",
+    "minWeight": 7.3,
     "action": "Add"
   },
   {
     "ticker": "HOOD",
-    "weight": 13.4,
+    "weight": 12.6,
     "theme": "Tokenized Rails",
-    "minWeight": 6.7,
+    "minWeight": 6.3,
+    "action": "Add"
+  },
+  {
+    "ticker": "PLTR",
+    "weight": 11.8,
+    "theme": "AI Applied",
+    "minWeight": 5.9,
+    "action": "Add"
+  },
+  {
+    "ticker": "LLY",
+    "weight": 10.5,
+    "theme": "AI Applied",
+    "minWeight": 5.3,
+    "action": "Trim"
+  },
+  {
+    "ticker": "XBI",
+    "weight": 10.5,
+    "theme": "AI Applied",
+    "minWeight": 5.3,
     "action": "Add"
   },
   {
     "ticker": "AMZN",
-    "weight": 11.2,
+    "weight": 9.8,
     "theme": "AI Applied",
-    "minWeight": 5.6,
+    "minWeight": 4.9,
     "action": "Add"
   }
 ] as Holding[],

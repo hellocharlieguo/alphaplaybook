@@ -1209,7 +1209,10 @@ function aggregateBullishAssets(narrativeSignals, crowdSignals, quantResult) {
 //          trend = derived_timing x conviction x breadth(N_eff);
 //          weight = trend_weight x (name score / sum in trend).
 // Canonical: v34_worksheet_2026-08-24.html   Spec: Trend_First_Spec.md
-// v3.16 (2026-11-04): 7 holdings. VST removed, no replacement (C discretionary; no power exposure left). Caps still off.
+// v3.17 (2026-12-14): 8 holdings. PLTR added at working (C; sub-theme enterprise AI software - 5.4b A passed: FY26 guide raised 11/2,
+// new long-term deals Poland Maven 11/27 and FIS 12/1). SOXX binding -> working (C). CIBR and IBIT held at binding (C). TLN not added (C).
+// Weights = worksheet engine at the 12/14 closes, rounded to 0.1 (sum 100.0). Caps still off. Canonical: v34_worksheet_2026-12-14.html
+// prior v3.16 (2026-11-04): 7 holdings. VST removed, no replacement (C discretionary; no power exposure left). Caps still off.
 // Canonical: v34_worksheet_2026-11-04.html
 // prior v3.15 (2026-11-02): 8 holdings. LITE removed, no replacement (Marvell all-stock deal made it a SOXX-member proxy;
 // optical stays inside SOXX). 10% single-stock cap switched OFF (C). Canonical: v34_worksheet_2026-11-02.html
@@ -1225,13 +1228,14 @@ function aggregateBullishAssets(narrativeSignals, crowdSignals, quantResult) {
 // Retired this freeze: SKHY (unscoreable, no SMA50 until ~Sept 18), SGOV (no cash
 // row in the cascade), MU + WDC (dropped 8/23 on measured redundancy).
 const BASE_PORTFOLIO = {
-  SOXX:  { base_weight: 16.8, theme: 'AI Buildout',    min_weight:  8.4, action: 'Add' },
-  IBIT:  { base_weight: 16.8, theme: 'Monetary',       min_weight:  8.4, action: 'Add' },
-  CIBR:  { base_weight: 15.0, theme: 'AI Applied',     min_weight:  7.5, action: 'Add' },
-  LLY:   { base_weight: 13.4, theme: 'AI Applied',     min_weight:  6.7, action: 'Trim' },
-  XBI:   { base_weight: 13.4, theme: 'AI Applied',     min_weight:  6.7, action: 'Add' },
-  HOOD:  { base_weight: 13.4, theme: 'Tokenized Rails', min_weight:  6.7, action: 'Add' },
-  AMZN:  { base_weight: 11.2, theme: 'AI Applied',     min_weight:  5.6, action: 'Add' },
+  IBIT:  { base_weight: 15.7, theme: 'Monetary',       min_weight:  7.9, action: 'Add' },
+  CIBR:  { base_weight: 14.6, theme: 'AI Applied',     min_weight:  7.3, action: 'Add' },
+  SOXX:  { base_weight: 14.5, theme: 'AI Buildout',    min_weight:  7.3, action: 'Add' },
+  HOOD:  { base_weight: 12.6, theme: 'Tokenized Rails', min_weight:  6.3, action: 'Add' },
+  PLTR:  { base_weight: 11.8, theme: 'AI Applied',     min_weight:  5.9, action: 'Add' },
+  LLY:   { base_weight: 10.5, theme: 'AI Applied',     min_weight:  5.3, action: 'Trim' },
+  XBI:   { base_weight: 10.5, theme: 'AI Applied',     min_weight:  5.3, action: 'Add' },
+  AMZN:  { base_weight: 9.8, theme: 'AI Applied',     min_weight:  4.9, action: 'Add' },
 }
 
 // SGOV left the book 2026-08-24 (v3.4 has no cash row) but the momentum
@@ -1244,7 +1248,7 @@ const PRICE_EXTRAS = ['SGOV']
 // stored in yesterday's snapshot; a change forces a one-night rebalance-to-target.
 // Between bumps (same tickers, same version) holdings DRIFT with price — winners gain
 // weight, losers shed it. A ticker add/drop also forces a rebalance regardless.
-const PORTFOLIO_VERSION = '2026-11-04-v3.16-drop-vst'
+const PORTFOLIO_VERSION = '2026-12-14-v3.17-add-pltr'
 
 function computeModelPortfolio(bullishAssets, quantResult) {
   console.log('\n========================================')
