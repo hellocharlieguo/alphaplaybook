@@ -1,0 +1,27 @@
+name: Backfill day
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        required: true
+        description: 'YYYY-MM-DD[,..]'
+      apply:
+        required: true
+        default: 'false'
+        description: 'true to write'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install
+      - run: node backfill_gap_closes.cjs --dates=${{ inputs.dates }} ${{ inputs.apply == 'true' && '--apply' || '' }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          TWELVE_DATA_KEY: ${{ secrets.TWELVE_DATA_KEY }}
