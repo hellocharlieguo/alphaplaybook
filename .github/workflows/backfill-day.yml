@@ -2,6 +2,14 @@ name: Backfill day
 on:
   workflow_dispatch:
     inputs:
+      script:
+        required: true
+        type: choice
+        default: gap
+        options:
+          - gap
+          - repair-intraday
+        description: 'gap = backfill_gap_closes.cjs (insert missing sessions); repair-intraday = repair_intraday_rows.cjs (fix intraday rows in place)'
       dates:
         required: true
         description: 'YYYY-MM-DD[,..]'
@@ -13,15 +21,20 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      TWELVE_DATA_KEY: ${{ secrets.TWELVE_DATA_KEY }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 24
       - run: npm install
-      - run: node backfill_gap_closes.cjs --dates=${{ inputs.dates }} ${{ inputs.apply == 'true' && '--apply' || '' }}
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          TWELVE_DATA_KEY: ${{ secrets.TWELVE_DATA_KEY }}
+      - name: gap (existing behavior)
+        if: ${{ inputs.script != 'repair-intraday' }}
+        run: node backfill_gap_closes.cjs --dates=${{ inputs.dates }} ${{ inputs.apply == 'true' && '--apply' || '' }}
+      - name: repair-intraday
+        if: ${{ inputs.script == 'repair-intraday' }}
+        run: node repair_intraday_rows.cjs --dates=${{ inputs.dates }} ${{ inputs.apply == 'true' && '--apply' || '' }}
