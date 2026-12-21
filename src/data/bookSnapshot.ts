@@ -16,7 +16,7 @@ export const BOOK = {
   version: "2026-12-14-v3.17-add-pltr",
   count: 8,
   total: 100,
-  generatedAt: "2026-12-14T22:15:33.617Z",
+  generatedAt: "2026-12-21T21:09:51.317Z",
   sleeves: [
   {
     "name": "AI Applied",
