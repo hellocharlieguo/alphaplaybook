@@ -12,10 +12,10 @@ const glass: CSSProperties = {
 }
 
 const THEME_META: { name: string; tag: string; blurb: string; binding?: boolean }[] = [
-  { name: 'AI Buildout',     tag: 'Orders up, rentals split', blurb: 'Broadcom raised its 2027 AI chip forecast to $125 billion and says demand still outruns supply. Visser sees memory prices easing and AI growth slowing next year; posted GPU rental prices rose in December while traded prices fell.' },
-  { name: 'AI Applied',      tag: 'More cyber defense than ever', blurb: 'Hougan: AI has made cyber attacks cheaper, so spending on defense only grows. Visser says the cost of upgrading encryption will hit the S&P 500. Camillo explains his Amazon call: the costliest part of a data center goes in last.' },
-  { name: 'Tokenized Rails', tag: 'The vault will be the blockchain', blurb: 'Visser argues blockchains are far easier to upgrade than the banking system, which speeds up tokenization. Hougan says a blockchain-based financial system is certainly coming.' },
-  { name: 'Monetary',        tag: 'A Goldilocks deadline', blurb: 'Bitcoin fell from $60,000 to $41,000 in three days on the encryption news, then recovered to around $50,000. Hougan calls the 12-36 month upgrade window Goldilocks; Bitcoin funds took in $571 million last week, their first inflow week since October.' },
+  { name: 'AI Buildout',     tag: 'Feeding the swarm', blurb: 'Visser calls compute the way to feed AI agent swarms. Micron beat estimates and says memory supply stays tight through 2028, while memory spot prices kept easing.' },
+  { name: 'AI Applied',      tag: 'Security is the new moat', blurb: 'Visser says banks are being hit by cyber attacks and calls security the new moat. He names longevity his number one theme and says Eli Lilly could be the biggest company in the world in five years.' },
+  { name: 'Tokenized Rails', tag: 'Settling the swarm', blurb: 'Visser says AI agent swarms need tokenization, Bitcoin and stablecoins. Hougan says tokenized stocks are up about 600% from a year ago.' },
+  { name: 'Monetary',        tag: 'Advisors buy for the long term', blurb: 'Hougan says financial advisors became the main buyers of crypto ETFs in 2026 and tend to hold for years. Bitcoin is near $45,000, and Visser wants it back above $60,000.' },
 ]
 
 interface Holding { ticker?: string; category?: string }
