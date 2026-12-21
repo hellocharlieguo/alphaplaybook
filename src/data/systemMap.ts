@@ -78,7 +78,7 @@ export const SYS_NODES: SysNode[] = [
   { id: 'camillo',  x: 10,  y: 106, kind: 'input',  ref: 'A2 · INPUT L2', title: 'Camillo',        sub: 'names only',           history: true },
 
   { id: 'approval', x: 536, y: 106, kind: 'human',  ref: 'C1 · GATE',     title: 'Approval',       sub: 'no auto-build' },
-  { id: 'freeze',   x: 732, y: 106, kind: 'write',  ref: 'C2 · WRITE',    title: 'Freeze',         sub: 'v3.17',                 history: true },
+  { id: 'freeze',   x: 732, y: 106, kind: 'write',  ref: 'C2 · WRITE',    title: 'Freeze',         sub: 'v3.18',                 history: true },
   { id: 'push',     x: 928, y: 106, kind: 'write',  ref: 'C3 · DEPLOY',   title: 'git push',       sub: '→ Vercel' },
 
   { id: 'cron',     x: 10,  y: 344, kind: 'input',  ref: 'D1 · TRIGGER',  title: 'GitHub Actions', sub: '23:17 UTC' },
@@ -321,9 +321,10 @@ export const SYS_DETAILS: Record<string, SysDetail> = {
     source: 'phase 2: system_changelog · PORTFOLIO_VERSION drives P&L drift',
     blocks: [
       { t: 'sec', label: 'Current' },
-      { t: 'kv', k: 'Version string', v: '2026-12-14-v3.17-add-pltr' },
-      { t: 'kv', k: 'Names', v: '8' },
+      { t: 'kv', k: 'Version string', v: '2026-12-21-v3.18-drop-xbi' },
+      { t: 'kv', k: 'Names', v: '7' },
       { t: 'sec', label: 'Changelog' },
+      { t: 'row', date: '12/21', pill: 'book', tone: 'book', title: 'v3.18 freeze: biotech (XBI) removed; 7-name rebalance', quote: 'C chose to drop XBI (small and mid-cap biotech) and spread its weight across the other seven holdings, with no replacement. A discretionary call, not a data-check move; the biotech theme had not been flagged by the 28-day removal review. Defensive and survivor names were considered and not taken; no power names. Micron stays on watch until it is back above its 200-day average (0.6% under). Weights: CIBR 17.5, IBIT 16.7, SOXX 15.3, LLY 14.1, HOOD 13.3, PLTR 12.6, AMZN 10.5. 7 names, 10.5pp one-way.' },
       { t: 'row', date: '12/14', pill: 'book', tone: 'book', title: 'v3.17 freeze: Palantir added; semis down a rung', quote: 'C approved SOXX from binding to working (this week the data check on semis read mixed: Broadcom raised its FY27 AI chip guide to $125 billion while executed GPU rental prices fell about 12 to 13 percent) and Palantir added at working. Palantir moves from sovereign AI into a broader enterprise AI software sub-theme (AI Applied); the data check passed on a raised FY26 guide (11/2) and new long-term deals (Poland Maven about $300 million 11/27, FIS 12/1). Backlog is strong year over year but flat quarter over quarter, so working, not binding. CIBR and IBIT stay at binding (C is still bullish on Bitcoin). No Talen: C prefers a power ETF to a single name, and AIPO trades like SOXX (0.89), so power is skipped. ZDAY waits a few months. Weights: IBIT 15.7, CIBR 14.6, SOXX 14.5, HOOD 12.6, PLTR 11.8, LLY 10.5, XBI 10.5, AMZN 9.8. 8 names, 11.8pp one-way.' },
       { t: 'row', date: '11/04', pill: 'book', tone: 'book', title: 'v3.16 freeze: Vistra removed', quote: 'C discretionary exit from VST, no replacement. AIPO was rejected (it trades like SOXX, 0.86) and GEV was considered. The book has no power exposure now; AI Buildout is SOXX alone. 7 names.' },
       { t: 'row', date: '11/02', pill: 'book', tone: 'book', title: 'v3.15 freeze: Lumentum removed; 10% single-stock cap switched off', quote: 'Marvell agreed to buy Lumentum in an all-stock deal (4.5 MRVL per LITE), so LITE now trades as Marvell, which SOXX already holds. No replacement: optical exposure stays inside SOXX for now. The 10% cap on single stocks is off, so HOOD, LLY, AMZN and VST size where the engine scores them. 8 names. ZaStocks retired as a voice.' },
