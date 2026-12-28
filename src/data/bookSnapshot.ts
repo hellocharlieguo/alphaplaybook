@@ -16,7 +16,7 @@ export const BOOK = {
   version: "2026-12-21-v3.18-drop-xbi",
   count: 7,
   total: 100,
-  generatedAt: "2026-12-21T23:48:12.607Z",
+  generatedAt: "2026-12-28T21:24:49.766Z",
   sleeves: [
   {
     "name": "AI Applied",
