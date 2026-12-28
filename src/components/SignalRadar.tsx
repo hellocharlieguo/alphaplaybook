@@ -12,10 +12,10 @@ const glass: CSSProperties = {
 }
 
 const THEME_META: { name: string; tag: string; blurb: string; binding?: boolean }[] = [
-  { name: 'AI Buildout',     tag: 'Feeding the swarm', blurb: 'Visser calls compute the way to feed AI agent swarms. Micron beat estimates and says memory supply stays tight through 2028, while memory spot prices kept easing.' },
-  { name: 'AI Applied',      tag: 'Security is the new moat', blurb: 'Visser says banks are being hit by cyber attacks and calls security the new moat. He names longevity his number one theme and says Eli Lilly could be the biggest company in the world in five years.' },
-  { name: 'Tokenized Rails', tag: 'Settling the swarm', blurb: 'Visser says AI agent swarms need tokenization, Bitcoin and stablecoins. Hougan says tokenized stocks are up about 600% from a year ago.' },
-  { name: 'Monetary',        tag: 'Advisors buy for the long term', blurb: 'Hougan says financial advisors became the main buyers of crypto ETFs in 2026 and tend to hold for years. Bitcoin is near $45,000, and Visser wants it back above $60,000.' },
+  { name: 'AI Buildout',     tag: 'Not enough tokens', blurb: 'Visser says it is still impossible to supply enough tokens for demand. Power auctions show a bigger shortfall, while Micron is 8% under its 200-day average and memory spot prices kept easing.' },
+  { name: 'AI Applied',      tag: 'Healthcare is number one', blurb: 'Visser calls healthcare his number one space and Eli Lilly his favorite company. He warns of a cybersecurity hurricane in 2027, and Camillo casts Amazon as the toll collector for AI shopping agents.' },
+  { name: 'Tokenized Rails', tag: 'Settling the swarm', blurb: 'Hougan says tokenized stocks grew about 600% in 2026 and should grow more in 2027. Visser says settling the agent swarm makes tokenization critical.' },
+  { name: 'Monetary',        tag: 'Long self-custody, short regional banks', blurb: 'Visser names long IBIT, short regional banks as his trade for next year. Hougan says we know exactly what needs to happen for crypto to recover: blockchains upgrading their security.' },
 ]
 
 interface Holding { ticker?: string; category?: string }
